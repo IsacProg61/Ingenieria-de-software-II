@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎪 El Gran Circo de la Fortuna</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D72638;
+    --dark-red: #9B1B2A;
+    --black: #1A1A2E;
+    --green: #16A34A;
+    --dark-green: #0D6B31;
+    --gold: #F5C518;
+    --gold-dark: #C89F14;
+    --cream: #FFF8E7;
+    --accent: #FF6B35;
+    --purple: #7B2D8B;
+    --light: #FFF5E4;
+    --shadow: rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--black);
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(245,197,24,0.04) 40px,
+        rgba(245,197,24,0.04) 80px
+      ),
+      radial-gradient(ellipse at top, #2a0a3e 0%, #1A1A2E 60%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--cream);
+  }
+
+  /* ===== MARQUEE TOP ===== */
+  .marquee-banner {
+    background: repeating-linear-gradient(90deg, var(--red) 0%, var(--red) 50%, var(--gold) 50%, var(--gold) 100%);
+    background-size: 60px 100%;
+    padding: 8px 0;
+    overflow: hidden;
+    border-bottom: 4px solid var(--gold-dark);
+  }
+  .marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: var(--black);
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.3);
+    letter-spacing: 3px;
+  }
+  @keyframes marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+  /* ===== LIGHTS ===== */
+  .lights-row {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding: 12px 0;
+    background: rgba(0,0,0,0.3);
+  }
+  .bulb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    animation: blink 1.2s ease-in-out infinite alternate;
+    box-shadow: 0 0 10px currentColor;
+  }
+  .bulb:nth-child(odd) { color: var(--gold); background: var(--gold); animation-delay: 0s; }
+  .bulb:nth-child(even) { color: var(--red); background: var(--red); animation-delay: 0.6s; }
+  .bulb:nth-child(3n) { color: #fff; background: #fff; animation-delay: 0.3s; }
+  @keyframes blink { from { opacity: 0.3; transform: scale(0.85); } to { opacity: 1; transform: scale(1.1); } }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+
+  /* ===== CIRCUS TITLE ===== */
+  .circus-title {
+    font-family: 'Abril Fatface', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    text-align: center;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 12px rgba(245,197,24,0.5));
+    margin-bottom: 8px;
+  }
+  .circus-sub {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--accent);
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+  }
+
+  /* ===== LOGIN CARD ===== */
+  .login-card {
+    background: linear-gradient(145deg, #2d0a0a, #1e0a3c);
+    border: 3px solid var(--gold);
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow:
+      0 0 40px rgba(245,197,24,0.2),
+      0 20px 60px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, var(--gold), transparent, var(--red), transparent, var(--gold));
+    z-index: -1;
+    opacity: 0.5;
+    animation: borderGlow 3s ease-in-out infinite;
+  }
+  @keyframes borderGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+  }
+  .login-emoji { font-size: 4rem; text-align: center; display: block; margin-bottom: 16px; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+  .form-label {
+    display: block;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(0,0,0,0.4);
+    border: 2px solid rgba(245,197,24,0.3);
+    border-radius: 12px;
+    color: var(--cream);
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    text-align: center;
+    transition: all 0.3s;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(245,197,24,0.3);
+    background: rgba(0,0,0,0.6);
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 18px;
+    margin-top: 24px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    border: none;
+    border-radius: 14px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: var(--black);
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 2px;
+    box-shadow: 0 6px 20px rgba(245,197,24,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(245,197,24,0.6);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ===== GAME SCREEN ===== */
+  #gameScreen {
+    padding: 10px 20px 30px;
+    justify-content: flex-start;
+  }
+
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    padding: 14px 24px;
+    background: linear-gradient(90deg, rgba(45,10,10,0.9), rgba(30,10,60,0.9));
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .credit-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+  .credit-display span { color: #fff; }
+  .game-title-small {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .game-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 900px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* ===== ROULETTE ===== */
+  .wheel-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .wheel-wrapper {
+    position: relative;
+    width: 320px;
+    height: 320px;
+  }
+  .pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+  }
+  .pointer svg { width: 36px; height: 48px; }
+
+  canvas#rouletteCanvas {
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 8px var(--gold-dark),
+      0 0 0 14px #3a2000,
+      0 0 0 18px var(--gold),
+      0 20px 60px rgba(0,0,0,0.7),
+      0 0 40px rgba(245,197,24,0.2);
+  }
+  .wheel-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 40px;
+    background: radial-gradient(circle, var(--gold) 0%, var(--gold-dark) 100%);
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 15px rgba(245,197,24,0.8);
+    z-index: 5;
+  }
+
+  /* ===== BET PANEL ===== */
+  .bet-panel {
+    flex: 1;
+    min-width: 240px;
+    max-width: 320px;
+    background: linear-gradient(145deg, #2d0a0a, #1e0a3c);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+  .bet-panel h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  .bet-type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .bet-type-btn {
+    padding: 12px 8px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .bet-type-btn.red {
+    background: var(--dark-red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  .bet-type-btn.black-btn {
+    background: #222;
+    color: #fff;
+    border-color: #555;
+  }
+  .bet-type-btn.green-btn {
+    background: var(--dark-green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  .bet-type-btn.parity {
+    background: rgba(245,197,24,0.15);
+    color: var(--gold);
+    border-color: rgba(245,197,24,0.4);
+  }
+  .bet-type-btn.selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px currentColor;
+    filter: brightness(1.3);
+  }
+
+  .bet-amount-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .chip-btn {
+    padding: 8px 14px;
+    background: radial-gradient(circle at 30% 30%, var(--accent), var(--red));
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+  }
+  .chip-btn:hover { transform: scale(1.1); box-shadow: 0 6px 15px rgba(0,0,0,0.5); }
+
+  .bet-input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  .bet-input {
+    flex: 1;
+    padding: 12px;
+    background: rgba(0,0,0,0.4);
+    border: 2px solid rgba(245,197,24,0.3);
+    border-radius: 10px;
+    color: var(--cream);
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    text-align: center;
+    outline: none;
+  }
+  .bet-input:focus { border-color: var(--gold); }
+
+  .spin-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Abril Fatface', cursive;
+    font-size: 1.3rem;
+    color: var(--black);
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 2px;
+    box-shadow: 0 6px 20px rgba(245,197,24,0.4);
+  }
+  .spin-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(245,197,24,0.6); }
+  .spin-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .last-result {
+    margin-top: 16px;
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    min-height: 30px;
+  }
+  .last-result.win { color: var(--green); font-size: 1.1rem; }
+  .last-result.lose { color: var(--red); font-size: 1.1rem; }
+
+  /* ===== ROULETTE TABLE ===== */
+  .roulette-table {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 16px;
+    background: linear-gradient(145deg, #0d3d1a, #0a2d12);
+    border: 3px solid var(--gold);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+    overflow-x: auto;
+  }
+  .number-grid {
+    display: grid;
+    grid-template-columns: 40px repeat(12, 1fr) 40px;
+    gap: 4px;
+    min-width: 480px;
+  }
+  .num-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid rgba(255,255,255,0.2);
+    min-height: 36px;
+  }
+  .num-cell.red-num { background: var(--red); color: #fff; }
+  .num-cell.black-num { background: #222; color: #fff; }
+  .num-cell.green-num { background: var(--green); color: #fff; font-size: 0.65rem; }
+  .num-cell:hover { transform: scale(1.1); box-shadow: 0 0 12px rgba(255,255,255,0.4); }
+  .num-cell.selected-num { box-shadow: 0 0 0 3px var(--gold), 0 0 15px var(--gold); transform: scale(1.1); }
+  .side-cell {
+    background: rgba(245,197,24,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.65rem;
+    text-align: center;
+    writing-mode: horizontal-tb;
+    cursor: pointer;
+  }
+  .side-cell:hover { background: rgba(245,197,24,0.3); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: linear-gradient(145deg, #2d0a0a, #1e0a3c);
+    border: 3px solid var(--gold);
+    border-radius: 24px;
+    padding: 40px 36px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 0 80px rgba(245,197,24,0.2), 0 40px 80px rgba(0,0,0,0.8);
+    animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes modalIn {
+    from { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .modal-result-icon { font-size: 4rem; text-align: center; display: block; margin-bottom: 12px; }
+  .modal-title {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .modal-title.win { color: var(--gold); }
+  .modal-title.lose { color: var(--red); }
+  .modal-subtitle {
+    font-family: 'Fredoka One', cursive;
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 24px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  /* ===== TRIVIA ===== */
+  .trivia-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .trivia-question {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 0.95rem;
+    color: var(--cream);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .option-btn {
+    padding: 14px 10px;
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    color: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .option-btn:hover:not(:disabled) { background: rgba(245,197,24,0.15); border-color: var(--gold); transform: translateY(-2px); }
+  .option-btn.correct { background: rgba(22,163,74,0.3); border-color: var(--green); color: #4ade80; }
+  .option-btn.wrong { background: rgba(215,38,56,0.3); border-color: var(--red); color: #f87171; }
+  .option-btn:disabled { cursor: default; }
+
+  .skip-btn {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .skip-btn:hover { border-color: rgba(255,255,255,0.4); color: rgba(255,255,255,0.7); }
+
+  .trivia-result {
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .trivia-result.correct { background: rgba(22,163,74,0.2); color: #4ade80; }
+  .trivia-result.wrong { background: rgba(215,38,56,0.2); color: #f87171; }
+
+  .continue-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: var(--black);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .continue-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(245,197,24,0.4); }
+
+  /* ===== GAME OVER ===== */
+  .game-over-card {
+    background: linear-gradient(145deg, #2d0a0a, #1e0a3c);
+    border: 3px solid var(--red);
+    border-radius: 24px;
+    padding: 60px 48px;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(215,38,56,0.3), 0 40px 80px rgba(0,0,0,0.7);
+    animation: modalIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .game-over-emoji { font-size: 5rem; display: block; margin-bottom: 16px; }
+  .game-over-title {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 3rem;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .game-over-sub {
+    font-family: 'Fredoka One', cursive;
+    color: rgba(255,255,255,0.6);
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+  }
+
+  /* ===== DECORATIONS ===== */
+  .curtain-left, .curtain-right {
+    position: fixed;
+    top: 0; bottom: 0;
+    width: 40px;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .curtain-left {
+    left: 0;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--red) 0px, var(--red) 20px,
+      var(--dark-red) 20px, var(--dark-red) 40px
+    );
+    clip-path: polygon(0 0, 100% 0, 70% 50%, 100% 100%, 0 100%);
+  }
+  .curtain-right {
+    right: 0;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--red) 0px, var(--red) 20px,
+      var(--dark-red) 20px, var(--dark-red) 40px
+    );
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%, 0 50%);
+  }
+
+  .stars-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{opacity:0.2;transform:scale(1)} 50%{opacity:0.8;transform:scale(1.2)} }
+
+  .content-wrapper { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+  /* History */
+  .history-bar {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    min-height: 28px;
+  }
+  .hist-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.65rem;
+    color: #fff;
+    font-weight: bold;
+    animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+  .hist-dot.r { background: var(--red); }
+  .hist-dot.b { background: #333; border: 1px solid #666; }
+  .hist-dot.g { background: var(--green); }
+
+  @media (max-width: 600px) {
+    .game-layout { flex-direction: column; align-items: center; }
+    .wheel-wrapper { width: 260px; height: 260px; }
+    .options-grid { grid-template-columns: 1fr; }
+    .login-card { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Decorations -->
+<div class="stars-bg" id="starsBg"></div>
+<div class="curtain-left"></div>
+<div class="curtain-right"></div>
+
+<!-- Marquee Banner -->
+<div class="marquee-banner">
+  <span class="marquee-text">🎪 EL GRAN CIRCO DE LA FORTUNA 🎠 APUESTA · GIRA · GANA 🎰 SOFTWARE TRIVIA CHALLENGE 🎡 BIENVENIDO AL ESPECTÁCULO 🎪</span>
+</div>
+
+<!-- Lights -->
+<div class="lights-row" id="lightsRow"></div>
+
+<!-- LOGIN SCREEN -->
+<div class="screen active" id="loginScreen">
+  <div class="content-wrapper">
+    <div class="circus-title">🎪 Gran Circo<br>de la Fortuna</div>
+    <div class="circus-sub">✦ SOFTWARE TRIVIA ROULETTE ✦</div>
+    <div class="login-card">
+      <span class="login-emoji">🎩</span>
+      <label class="form-label" for="creditsInput">¿Con cuántos créditos quieres jugar?</label>
+      <input class="form-input" type="number" id="creditsInput" placeholder="ej. 1000" min="100" max="999999">
+      <button class="btn-primary" onclick="startGame()">🎠 ¡ENTRAR AL CIRCO!</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div class="screen" id="gameScreen">
+  <div class="content-wrapper" style="width:100%;max-width:920px;">
+    <div class="game-header">
+      <div class="credit-display">💰 <span id="creditsDisplay">0</span> créditos</div>
+      <div class="game-title-small">🎪 Gran Circo</div>
+      <div class="credit-display">🎯 Apuesta: <span id="betDisplay">0</span></div>
+    </div>
+
+    <!-- History -->
+    <div class="history-bar" id="historyBar"></div>
+
+    <div class="game-layout">
+      <!-- Wheel -->
+      <div class="wheel-container">
+        <div class="wheel-wrapper">
+          <div class="pointer">
+            <svg viewBox="0 0 36 48" fill="none">
+              <polygon points="18,0 36,48 0,48" fill="#F5C518"/>
+              <polygon points="18,6 30,44 6,44" fill="#C89F14"/>
+              <circle cx="18" cy="42" r="5" fill="#1A1A2E"/>
+            </svg>
+          </div>
+          <canvas id="rouletteCanvas" width="320" height="320"></canvas>
+          <div class="wheel-center"></div>
+        </div>
+        <div style="height:14px"></div>
+        <div id="landedNumber" style="font-family:'Abril Fatface',cursive;font-size:2rem;color:var(--gold);min-height:50px;text-align:center;"></div>
+      </div>
+
+      <!-- Bet Panel -->
+      <div class="bet-panel">
+        <h3>🎰 HACER APUESTA</h3>
+        <div style="font-family:'Fredoka One';font-size:0.85rem;color:var(--gold);margin-bottom:8px;text-align:center;">TIPO</div>
+        <div class="bet-type-grid">
+          <button class="bet-type-btn red selected" onclick="selectBetType('red',this)">🔴 ROJO<br><span style="font-size:0.7rem;opacity:0.8">Paga 2x</span></button>
+          <button class="bet-type-btn black-btn" onclick="selectBetType('black',this)">⚫ NEGRO<br><span style="font-size:0.7rem;opacity:0.8">Paga 2x</span></button>
+          <button class="bet-type-btn green-btn" onclick="selectBetType('green',this)">🟢 VERDE<br><span style="font-size:0.7rem;opacity:0.8">Paga 18x</span></button>
+          <button class="bet-type-btn parity" onclick="selectBetType('even',this)">PAR<br><span style="font-size:0.7rem;opacity:0.8">Paga 2x</span></button>
+          <button class="bet-type-btn parity" onclick="selectBetType('odd',this)">IMPAR<br><span style="font-size:0.7rem;opacity:0.8">Paga 2x</span></button>
+          <button class="bet-type-btn parity" onclick="selectBetType('number',this)">🔢 NÚMERO<br><span style="font-size:0.7rem;opacity:0.8">Paga 36x</span></button>
+        </div>
+
+        <div style="font-family:'Fredoka One';font-size:0.85rem;color:var(--gold);margin-bottom:8px;text-align:center;">FICHAS RÁPIDAS</div>
+        <div class="bet-amount-row">
+          <button class="chip-btn" onclick="addToBet(10)">+10</button>
+          <button class="chip-btn" onclick="addToBet(50)">+50</button>
+          <button class="chip-btn" onclick="addToBet(100)">+100</button>
+          <button class="chip-btn" onclick="addToBet(500)">+500</button>
+        </div>
+
+        <div class="bet-input-row">
+          <input class="bet-input" type="number" id="betInput" placeholder="Apuesta" min="1">
+          <button style="padding:12px;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);border-radius:10px;color:#fff;cursor:pointer;font-size:1rem;" onclick="clearBet()">✕</button>
+        </div>
+
+        <div id="numberPickerSection" style="display:none;margin-bottom:14px;">
+          <div style="font-family:'Fredoka One';font-size:0.85rem;color:var(--gold);margin-bottom:6px;text-align:center;">ELIGE UN NÚMERO (0-36)</div>
+          <input class="bet-input" type="number" id="numberPicker" placeholder="0-36" min="0" max="36" style="width:100%;">
+        </div>
+
+        <button class="spin-btn" id="spinBtn" onclick="spin()">🎠 ¡GIRAR!</button>
+
+        <div class="last-result" id="lastResult"></div>
+      </div>
+    </div>
+
+    <!-- Number Table -->
+    <div class="roulette-table">
+      <div class="number-grid" id="numberGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div class="screen" id="gameOverScreen">
+  <div class="content-wrapper">
+    <div class="game-over-card">
+      <span class="game-over-emoji">🎭</span>
+      <div class="game-over-title">FIN DEL SHOW</div>
+      <div class="game-over-sub">El circo ha cerrado sus puertas...<br>¡Quedaste sin créditos!</div>
+      <button class="btn-primary" onclick="resetGame()">🎪 VOLVER AL CIRCO</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRIVIA MODAL -->
+<div class="modal-overlay" id="triviaModal">
+  <div class="modal-box">
+    <span class="modal-result-icon" id="modalIcon"></span>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-subtitle" id="modalSubtitle"></div>
+    <div id="triviaSection">
+      <div class="trivia-label">🎯 PREGUNTA BONO — Responde y mejora tu premio</div>
+      <div class="trivia-question" id="triviaQuestion"></div>
+      <div class="options-grid" id="triviaOptions"></div>
+      <div id="triviaResultMsg" style="display:none;" class="trivia-result"></div>
+      <button class="skip-btn" id="skipBtn" onclick="skipTrivia()">Omitir pregunta</button>
+      <button class="continue-btn" id="continueBtn" style="display:none;" onclick="closeModal()">¡Continuar jugando! 🎪</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================
+// DATA
+// =========================================
+const ROULETTE_NUMBERS = [
+  0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,
+  5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26
+];
+
+const RED_NUMBERS = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const BLACK_NUMBERS = new Set([2,4,6,8,10,11,13,15,17,20,22,24,26,28,29,31,33,35]);
+
+function getColor(n) {
+  if (n === 0 || n === 37) return 'green';
+  if (RED_NUMBERS.has(n)) return 'red';
+  return 'black';
+}
+
+const QUESTIONS = [
+  // CMMI
+  {
+    q: "En CMMI, ¿qué caracteriza al Nivel de Madurez 1 (Inicial)?",
+    opts: ["Procesos documentados y estandarizados", "Proyectos planificados con políticas establecidas", "Procesos desorganizados que dependen del esfuerzo individual", "Uso de métricas para controlar el rendimiento"],
+    ans: 2, topic: "CMMI"
+  },
+  {
+    q: "¿Qué método formal se usa para evaluar el nivel de madurez de una organización en CMMI?",
+    opts: ["EvalProSoft", "SCAMPI", "TSP", "PSP"],
+    ans: 1, topic: "CMMI"
+  },
+  {
+    q: "En CMMI Nivel 4 (Cuantitativamente Gestionado), ¿qué se utiliza para controlar los procesos?",
+    opts: ["Documentación estandarizada", "Métricas y datos", "Innovación y prevención de defectos", "Esfuerzo individual"],
+    ans: 1, topic: "CMMI"
+  },
+  {
+    q: "¿Qué proceso de CMMI asegura la trazabilidad y control de cambios?",
+    opts: ["Gestión de Riesgos", "Aseguramiento de Calidad", "Gestión de Requisitos", "Medición y Análisis"],
+    ans: 2, topic: "CMMI"
+  },
+  {
+    q: "En CMMI Nivel 5 (Optimización), ¿cuál es el objetivo principal?",
+    opts: ["Planificar proyectos con políticas establecidas", "Documentar procesos en la organización", "Mejora continua mediante análisis de datos e innovación", "Aplicar métricas de rendimiento"],
+    ans: 2, topic: "CMMI"
+  },
+  // MoProSoft
+  {
+    q: "¿Para qué tipo de empresas fue diseñado MoProSoft?",
+    opts: ["Grandes corporaciones multinacionales", "Organismos gubernamentales", "Pequeñas y medianas empresas de software", "Startups de tecnología avanzada"],
+    ans: 2, topic: "MoProSoft"
+  },
+  {
+    q: "¿Qué método se usa para evaluar el cumplimiento del modelo MoProSoft?",
+    opts: ["SCAMPI", "PSP", "EvalProSoft", "TSP"],
+    ans: 2, topic: "MoProSoft"
+  },
+  {
+    q: "En MoProSoft, ¿qué categoría define la visión y estrategia organizacional?",
+    opts: ["Operación", "Gerencia", "Alta Dirección", "Gestión de Procesos"],
+    ans: 2, topic: "MoProSoft"
+  },
+  {
+    q: "¿Qué categoría en MoProSoft administra el talento humano e infraestructura?",
+    opts: ["Gestión de Negocio", "Gestión de Recursos", "Desarrollo y Mantenimiento", "Gerencia"],
+    ans: 1, topic: "MoProSoft"
+  },
+  {
+    q: "¿Cuál es la función de 'Desarrollo y Mantenimiento' en MoProSoft?",
+    opts: ["Definir estrategias de negocio", "Coordinar proyectos y recursos", "Construcción, implementación y soporte del software", "Administrar talento humano"],
+    ans: 2, topic: "MoProSoft"
+  },
+  // PSP
+  {
+    q: "¿Cuál es el enfoque principal del PSP (Personal Software Process)?",
+    opts: ["Coordinación estructurada entre equipos", "Mejora del proceso de trabajo individual del desarrollador", "Evaluación del nivel de madurez organizacional", "Gestión de proyectos grandes"],
+    ans: 1, topic: "PSP"
+  },
+  {
+    q: "En PSP, ¿para qué sirve el 'Registro de Defectos'?",
+    opts: ["Planificar tiempos de entrega", "Identificar, clasificar y analizar errores para mejorar la calidad", "Medir el tamaño del código", "Coordinar revisiones de equipo"],
+    ans: 1, topic: "PSP"
+  },
+  {
+    q: "¿Qué implica la 'Revisión de Código' en PSP?",
+    opts: ["Pruebas automáticas del sistema", "Inspección sistemática del código para detectar errores antes de pruebas", "Estimación del tiempo de desarrollo", "Coordinación entre miembros del equipo"],
+    ans: 1, topic: "PSP"
+  },
+  {
+    q: "¿Qué es la 'Estimación de Tamaño y Tiempo' en PSP?",
+    opts: ["Registro del tiempo invertido en actividades", "Revisión del código antes de pruebas", "Predicción del esfuerzo necesario para una tarea", "Medición del desempeño del equipo"],
+    ans: 2, topic: "PSP"
+  },
+  // TSP
+  {
+    q: "En TSP, ¿qué implica la 'Responsabilidad Compartida'?",
+    opts: ["Solo el líder es responsable del resultado", "Compromiso de todos los miembros con los resultados del proyecto", "Cada miembro trabaja en forma independiente", "El equipo depende de decisiones externas"],
+    ans: 1, topic: "TSP"
+  },
+  {
+    q: "¿Qué son los 'Roles de Equipo' en TSP?",
+    opts: ["Métricas de desempeño colectivo", "Asignación de responsabilidades específicas como líder, calidad y desarrollo", "Intercambio de información entre integrantes", "Integración de componentes desarrollados"],
+    ans: 1, topic: "TSP"
+  },
+  {
+    q: "En TSP, ¿qué significa 'Autogestión'?",
+    opts: ["Dependencia del cliente para tomar decisiones", "Capacidad del equipo de organizarse y decidir sin dependencia externa", "Asignar roles específicos a cada miembro", "Medir el desempeño individual"],
+    ans: 1, topic: "TSP"
+  },
+  {
+    q: "¿Cuál es el objetivo de las 'Métricas de Equipo' en TSP?",
+    opts: ["Registrar errores individuales", "Estimar el tamaño del software", "Medir el desempeño colectivo para mejorar productividad y calidad", "Coordinar la comunicación interna"],
+    ans: 2, topic: "TSP"
+  },
+];
+
+// =========================================
+// STATE
+// =========================================
+let credits = 0;
+let currentBet = 0;
+let betType = 'red';
+let selectedNumber = null;
+let isSpinning = false;
+let spinResult = null;
+let pendingWin = false;
+let pendingLose = false;
+let history = [];
+let usedQuestions = [];
+
+// =========================================
+// CANVAS WHEEL
+// =========================================
+const canvas = document.getElementById('rouletteCanvas');
+const ctx = canvas.getContext('2d');
+const TOTAL = ROULETTE_NUMBERS.length;
+const SLICE = (2 * Math.PI) / TOTAL;
+let wheelAngle = 0;
+
+function drawWheel(angle) {
+  const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Outer ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, r + 4, 0, 2 * Math.PI);
+  ctx.fillStyle = '#2a1500';
+  ctx.fill();
+
+  for (let i = 0; i < TOTAL; i++) {
+    const startAngle = angle + i * SLICE;
+    const endAngle = startAngle + SLICE;
+    const num = ROULETTE_NUMBERS[i];
+    const col = getColor(num);
+
+    // Sector
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, startAngle, endAngle);
+    ctx.closePath();
+
+    if (col === 'red') ctx.fillStyle = '#D72638';
+    else if (col === 'black') ctx.fillStyle = '#1a1a1a';
+    else ctx.fillStyle = '#16A34A';
+    ctx.fill();
+    ctx.strokeStyle = '#F5C518';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    // Number text
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(startAngle + SLICE / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold ${r > 140 ? 11 : 9}px 'Nunito'`;
+    ctx.shadowColor = 'rgba(0,0,0,0.8)';
+    ctx.shadowBlur = 3;
+    ctx.fillText(num, r - 8, 4);
+    ctx.restore();
+  }
+
+  // Center disk
+  ctx.beginPath();
+  ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
+  const grd = ctx.createRadialGradient(cx - 5, cy - 5, 2, cx, cy, 22);
+  grd.addColorStop(0, '#ffe88a');
+  grd.addColorStop(1, '#C89F14');
+  ctx.fillStyle = grd;
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Separator dots on rim
+  for (let i = 0; i < TOTAL; i++) {
+    const a = angle + i * SLICE;
+    ctx.beginPath();
+    ctx.arc(cx + (r - 2) * Math.cos(a), cy + (r - 2) * Math.sin(a), 2.5, 0, 2 * Math.PI);
+    ctx.fillStyle = '#F5C518';
+    ctx.fill();
+  }
+}
+
+drawWheel(0);
+
+// =========================================
+// BUILD NUMBER GRID
+// =========================================
+function buildGrid() {
+  const grid = document.getElementById('numberGrid');
+  grid.innerHTML = '';
+
+  const rows = [
+    [3,6,9,12,15,18,21,24,27,30,33,36],
+    [2,5,8,11,14,17,20,23,26,29,32,35],
+    [1,4,7,10,13,16,19,22,25,28,31,34],
+  ];
+
+  // Green 0
+  const z = document.createElement('div');
+  z.className = 'num-cell green-num';
+  z.textContent = '0';
+  z.style.gridRow = '1 / span 3';
+  z.style.gridColumn = '1';
+  z.style.borderRadius = '8px';
+  z.onclick = () => pickNumber(0, z);
+  grid.appendChild(z);
+
+  rows.forEach((row, ri) => {
+    row.forEach((n, ci) => {
+      const d = document.createElement('div');
+      d.className = `num-cell ${RED_NUMBERS.has(n) ? 'red-num' : 'black-num'}`;
+      d.textContent = n;
+      d.id = `numcell-${n}`;
+      d.style.gridRow = `${ri+1}`;
+      d.style.gridColumn = `${ci+2}`;
+      d.onclick = () => pickNumber(n, d);
+      grid.appendChild(d);
+    });
+  });
+
+  // Green 37 (00 representation)
+  const z2 = document.createElement('div');
+  z2.className = 'num-cell green-num';
+  z2.textContent = '00';
+  z2.style.gridRow = '1 / span 3';
+  z2.style.gridColumn = '14';
+  z2.style.borderRadius = '8px';
+  z2.onclick = () => pickNumber(37, z2);
+  grid.appendChild(z2);
+}
+
+function pickNumber(n, el) {
+  if (betType !== 'number') {
+    selectBetType('number', document.querySelector('.bet-type-btn:nth-child(6)'));
+  }
+  selectedNumber = n;
+  document.querySelectorAll('.num-cell').forEach(c => c.classList.remove('selected-num'));
+  el.classList.add('selected-num');
+  document.getElementById('numberPicker').value = n;
+}
+
+// =========================================
+// LIGHTS
+// =========================================
+function buildLights() {
+  const row = document.getElementById('lightsRow');
+  for (let i = 0; i < 28; i++) {
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    row.appendChild(b);
+  }
+}
+
+// =========================================
+// STARS
+// =========================================
+function buildStars() {
+  const bg = document.getElementById('starsBg');
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 16 + 8;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      animation-delay:${Math.random()*4}s;
+      animation-duration:${2+Math.random()*3}s;
+      opacity:0.3;
+    `;
+    bg.appendChild(s);
+  }
+}
+
+// =========================================
+// GAME LOGIC
+// =========================================
+function startGame() {
+  const val = parseInt(document.getElementById('creditsInput').value);
+  if (!val || val < 10) { alert('¡Ingresa al menos 10 créditos para jugar!'); return; }
+  credits = val;
+  updateCredits();
+  document.getElementById('loginScreen').classList.remove('active');
+  document.getElementById('gameScreen').classList.add('active');
+  buildGrid();
+}
+
+function updateCredits() {
+  document.getElementById('creditsDisplay').textContent = credits.toLocaleString();
+  if (credits <= 0) {
+    setTimeout(() => {
+      document.getElementById('gameScreen').classList.remove('active');
+      document.getElementById('gameOverScreen').classList.add('active');
+    }, 500);
+  }
+}
+
+function selectBetType(type, btn) {
+  betType = type;
+  document.querySelectorAll('.bet-type-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('numberPickerSection').style.display = type === 'number' ? 'block' : 'none';
+  if (type !== 'number') selectedNumber = null;
+}
+
+function addToBet(amount) {
+  currentBet = Math.min(currentBet + amount, credits);
+  document.getElementById('betInput').value = currentBet;
+  document.getElementById('betDisplay').textContent = currentBet.toLocaleString();
+}
+
+function clearBet() {
+  currentBet = 0;
+  document.getElementById('betInput').value = '';
+  document.getElementById('betDisplay').textContent = '0';
+}
+
+function getRandomQuestion() {
+  let available = QUESTIONS.filter((_, i) => !usedQuestions.includes(i));
+  if (available.length === 0) { usedQuestions = []; available = QUESTIONS; }
+  const idx = Math.floor(Math.random() * available.length);
+  const realIdx = QUESTIONS.indexOf(available[idx]);
+  usedQuestions.push(realIdx);
+  return { q: available[idx], idx: realIdx };
+}
+
+function spin() {
+  currentBet = parseInt(document.getElementById('betInput').value) || 0;
+  if (currentBet <= 0) { alert('¡Ingresa una apuesta válida!'); return; }
+  if (currentBet > credits) { alert('¡No tienes suficientes créditos!'); return; }
+  if (betType === 'number' && selectedNumber === null) {
+    const np = parseInt(document.getElementById('numberPicker').value);
+    if (isNaN(np) || np < 0 || np > 37) { alert('¡Elige un número del 0 al 36 (o 00)!'); return; }
+    selectedNumber = np;
+  }
+  if (isSpinning) return;
+
+  isSpinning = true;
+  credits -= currentBet;
+  updateCredits();
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('lastResult').textContent = '';
+  document.getElementById('landedNumber').textContent = '';
+
+  // Determine result
+  const resultIdx = Math.floor(Math.random() * TOTAL);
+  const resultNum = ROULETTE_NUMBERS[resultIdx];
+  const resultColor = getColor(resultNum);
+
+  // Spinning animation
+  const totalRotation = 6 * 2 * Math.PI + (2 * Math.PI - resultIdx * SLICE) - SLICE / 2;
+  const duration = 4500;
+  const start = performance.now();
+  const startAngle = wheelAngle;
+
+  function easeOut(t) {
+    return 1 - Math.pow(1 - t, 4);
+  }
+
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    wheelAngle = startAngle + totalRotation * easeOut(progress);
+    drawWheel(wheelAngle);
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      wheelAngle = wheelAngle % (2 * Math.PI);
+      isSpinning = false;
+      document.getElementById('spinBtn').disabled = false;
+      spinResult = resultNum;
+      resolveResult(resultNum, resultColor);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function resolveResult(num, color) {
+  // Add to history
+  const dot = document.createElement('div');
+  const cls = color === 'red' ? 'r' : color === 'black' ? 'b' : 'g';
+  dot.className = `hist-dot ${cls}`;
+  dot.textContent = num === 37 ? '00' : num;
+  const bar = document.getElementById('historyBar');
+  bar.prepend(dot);
+  if (bar.children.length > 15) bar.removeChild(bar.lastChild);
+
+  document.getElementById('landedNumber').innerHTML =
+    `<span style="color:${color==='red'?'var(--red)':color==='black'?'#aaa':'var(--green)'}">
+      ${num === 37 ? '00' : num}
+    </span>`;
+
+  let won = false;
+  let payout = 0;
+
+  if (betType === 'red' && color === 'red') { won = true; payout = currentBet * 2; }
+  else if (betType === 'black' && color === 'black') { won = true; payout = currentBet * 2; }
+  else if (betType === 'green' && color === 'green') { won = true; payout = currentBet * 18; }
+  else if (betType === 'even' && num !== 0 && num !== 37 && num % 2 === 0) { won = true; payout = currentBet * 2; }
+  else if (betType === 'odd' && num !== 0 && num !== 37 && num % 2 !== 0) { won = true; payout = currentBet * 2; }
+  else if (betType === 'number' && num === selectedNumber) { won = true; payout = currentBet * 36; }
+
+  showTriviaModal(won, payout, num);
+}
+
+// =========================================
+// TRIVIA MODAL
+// =========================================
+let currentPayout = 0;
+let triviaAnswered = false;
+
+function showTriviaModal(won, payout, landedNum) {
+  currentPayout = payout;
+  triviaAnswered = false;
+
+  const modal = document.getElementById('triviaModal');
+  const icon = document.getElementById('modalIcon');
+  const title = document.getElementById('modalTitle');
+  const subtitle = document.getElementById('modalSubtitle');
+  const skipBtn = document.getElementById('skipBtn');
+  const continueBtn = document.getElementById('continueBtn');
+  const triviaResultMsg = document.getElementById('triviaResultMsg');
+
+  triviaResultMsg.style.display = 'none';
+  continueBtn.style.display = 'none';
+  skipBtn.style.display = 'block';
+
+  if (won) {
+    icon.textContent = '🎉';
+    title.className = 'modal-title win';
+    title.textContent = '¡GANASTE!';
+    subtitle.innerHTML = `Cayó el <strong>${landedNum === 37 ? '00' : landedNum}</strong>. Has ganado <strong>${payout.toLocaleString()} créditos</strong>!<br><span style="color:var(--gold);font-size:0.9rem;">Responde correctamente para <strong>DUPLICAR</strong> tu ganancia.</span>`;
+    credits += payout;
+    updateCredits();
+    document.getElementById('lastResult').className = 'last-result win';
+    document.getElementById('lastResult').textContent = `✅ ¡+${payout.toLocaleString()} créditos!`;
+  } else {
+    icon.textContent = '😬';
+    title.className = 'modal-title lose';
+    title.textContent = '¡PERDISTE!';
+    subtitle.innerHTML = `Cayó el <strong>${landedNum === 37 ? '00' : landedNum}</strong>. Perdiste <strong>${currentBet.toLocaleString()} créditos</strong>.<br><span style="color:#f87171;font-size:0.9rem;">Responde correctamente para <strong>RECUPERAR</strong> tu apuesta.</span>`;
+    document.getElementById('lastResult').className = 'last-result lose';
+    document.getElementById('lastResult').textContent = `❌ -${currentBet.toLocaleString()} créditos`;
+  }
+
+  const { q } = getRandomQuestion();
+  document.getElementById('triviaQuestion').innerHTML = `<strong>[${q.topic}]</strong><br><br>${q.q}`;
+
+  const optsContainer = document.getElementById('triviaOptions');
+  optsContainer.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = () => answerTrivia(i, q.ans, won, btn);
+    optsContainer.appendChild(btn);
+  });
+
+  modal.classList.add('active');
+}
+
+function answerTrivia(chosen, correct, wasWin, clickedBtn) {
+  if (triviaAnswered) return;
+  triviaAnswered = true;
+
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === correct) b.classList.add('correct');
+  });
+
+  const msg = document.getElementById('triviaResultMsg');
+  const skipBtn = document.getElementById('skipBtn');
+  const continueBtn = document.getElementById('continueBtn');
+  skipBtn.style.display = 'none';
+  continueBtn.style.display = 'block';
+
+  if (chosen === correct) {
+    clickedBtn.classList.add('correct');
+    if (wasWin) {
+      const bonus = currentPayout;
+      credits += bonus;
+      updateCredits();
+      msg.className = 'trivia-result correct';
+      msg.innerHTML = `🎊 ¡Correcto! Tu ganancia se duplicó a <strong>${(currentPayout * 2).toLocaleString()}</strong> créditos.`;
+      document.getElementById('lastResult').textContent = `✅ ¡+${(currentPayout * 2).toLocaleString()} créditos (con bono)!`;
+    } else {
+      credits += currentBet;
+      updateCredits();
+      msg.className = 'trivia-result correct';
+      msg.innerHTML = `🎊 ¡Correcto! Recuperaste tu apuesta de <strong>${currentBet.toLocaleString()}</strong> créditos.`;
+      document.getElementById('lastResult').textContent = `🔄 Apuesta recuperada (${currentBet.toLocaleString()} créditos)`;
+    }
+  } else {
+    clickedBtn.classList.add('wrong');
+    if (wasWin) {
+      msg.className = 'trivia-result wrong';
+      msg.innerHTML = `😮 Incorrecto. Conservas tu ganancia de <strong>${currentPayout.toLocaleString()}</strong> créditos.`;
+    } else {
+      msg.className = 'trivia-result wrong';
+      msg.innerHTML = `😮 Incorrecto. La apuesta se pierde.`;
+    }
+  }
+  msg.style.display = 'block';
+}
+
+function skipTrivia() {
+  triviaAnswered = true;
+  closeModal();
+}
+
+function closeModal() {
+  document.getElementById('triviaModal').classList.remove('active');
+  updateCredits();
+}
+
+function resetGame() {
+  document.getElementById('gameOverScreen').classList.remove('active');
+  document.getElementById('loginScreen').classList.add('active');
+  document.getElementById('creditsInput').value = '';
+  history = [];
+  usedQuestions = [];
+  document.getElementById('historyBar').innerHTML = '';
+  clearBet();
+  document.getElementById('lastResult').textContent = '';
+  document.getElementById('landedNumber').textContent = '';
+  wheelAngle = 0;
+  drawWheel(0);
+}
+
+// Number picker sync
+document.getElementById('betInput').addEventListener('input', function() {
+  currentBet = parseInt(this.value) || 0;
+  document.getElementById('betDisplay').textContent = currentBet.toLocaleString();
+});
+document.getElementById('numberPicker').addEventListener('input', function() {
+  const n = parseInt(this.value);
+  if (!isNaN(n) && n >= 0 && n <= 36) {
+    selectedNumber = n;
+    document.querySelectorAll('.num-cell').forEach(c => c.classList.remove('selected-num'));
+    const cell = document.getElementById(`numcell-${n}`);
+    if (cell) cell.classList.add('selected-num');
+  }
+});
+
+// Enter key on login
+document.getElementById('creditsInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') startGame();
+});
+
+// Init
+buildLights();
+buildStars();
+</script>
+</body>
+</html>
